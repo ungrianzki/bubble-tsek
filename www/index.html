@@ -193,7 +193,34 @@ td.keycol{background:var(--ok-soft);color:var(--ok);font-weight:600}
 .grp-h{font-size:1rem;margin:18px 0 10px;text-transform:none}
 .cls-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
 .cls-card{display:grid;gap:2px;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;color:var(--ink)}
-.cls-card:hover{border-color:var(--accent)}.cls-card b{font-size:1.05rem}.cls-card span{font-size:.85rem;color:var(--muted)}
+.cls-card:hover{border-color:var(--accent)}
+/* ---------- attendance (v34) ---------- */
+.att-go{width:100%;max-width:560px;min-height:54px;font-size:1.05rem}
+.att-days{border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:640px}
+.att-day{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.att-day:last-child{border-bottom:0}.att-day:hover{background:var(--surface2)}.att-day.just{background:var(--accent-soft)}
+.att-day b{display:block;font-size:.95rem}.att-day small{color:var(--muted);font-size:.78rem}
+.att-mini{display:flex;gap:4px;flex:none}.att-mini span{min-width:26px;text-align:center;font-size:.75rem;font-weight:700;padding:2px 7px;border-radius:99px}
+.att-p{background:var(--ok-soft);color:var(--ok)}.att-l{background:var(--warn-soft);color:var(--warn)}.att-a{background:var(--bad-soft);color:var(--bad)}.att-e{background:var(--accent-soft);color:var(--accent)}
+.att-when{margin:2px 0 0;font-weight:600}
+.att-tally{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0;max-width:640px}
+.att-tally div{border-radius:12px;padding:8px 4px;text-align:center;font-size:.8rem;font-weight:600}.att-tally b{display:block;font-size:1.4rem;line-height:1.2}
+.att-list{border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:640px}
+.att-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-bottom:1px solid var(--line);background:var(--surface)}
+.att-row:last-child{border-bottom:0}.att-row.is-l{background:var(--warn-soft)}.att-row.is-a{background:var(--bad-soft)}.att-row.is-e{background:var(--accent-soft)}
+.att-nm{min-width:0}.att-nm b{display:block;font-size:.9rem;font-weight:600;line-height:1.25;overflow-wrap:anywhere}.att-nm small{font-family:var(--mono);color:var(--muted);font-size:.75rem}
+.att-btns{display:flex;gap:4px;flex:none}
+.att-btns button{width:37px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;font-size:.9rem;cursor:pointer;padding:0}
+.att-btns button.on{color:var(--surface)}
+.att-btns button.on[data-m=P]{background:var(--ok);border-color:var(--ok)}.att-btns button.on[data-m=L]{background:#C98A10;border-color:#C98A10}
+.att-btns button.on[data-m=A]{background:var(--bad);border-color:var(--bad)}.att-btns button.on[data-m=E]{background:var(--accent);border-color:var(--accent)}
+.att-btns button:disabled{cursor:default}
+@media (max-width:380px){.att-btns{gap:3px}.att-btns button{width:34px;height:38px}}
+.att-bar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;margin:18px -22px -22px;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r);box-shadow:0 -6px 18px rgba(21,32,43,.07)}
+@media (max-width:560px){.att-bar{margin:16px -16px -16px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}}
+.att-bar .btn{flex:1;white-space:nowrap;padding-inline:12px}.att-bar .btn.primary{flex:1.6}
+.att-undo{margin-left:12px;background:none;border:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+.cls-card b{font-size:1.05rem}.cls-card span{font-size:.85rem;color:var(--muted)}
 .eyebrow a{color:inherit}
 /* auto-save popup + switches */
 .autopop{position:absolute;left:12px;right:12px;bottom:12px;background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden;animation:apIn .18s ease-out;z-index:5}
@@ -359,7 +386,7 @@ const AV={u0:7,u1:183,v0:-3,v1:207};                         // usable answer ar
 const CODE={n:34,cw:3.2,x0:(190-34*3.2)/2};
 const VER={n:3,cw:3.2,x0:22};   // marker cell + 2 bits, left of the code strip (A=00, B=01). Missing = version A.
 const VLET='AB';
-const APP_VER='31';
+const APP_VER='34';
 /* ===== The teacher's ORIGINAL sheet (pre-Bubble Tsek form): 3-digit roll, 20 items, A–E, 3×5 grid of squares, no code strip.
    Measured from "answer sheet 20.pdf" (710×1010 px image, 0.19909 mm/px). Coordinates are mm from the top-left square's centre. */
 /* ===== The school's pre-printed sheets. Two families, both measured from the school's own PDFs:
@@ -1372,7 +1399,7 @@ async function sheetDocxBytes(cfg,vs){
 /* ================= render ================= */
 function render(){
   try{paintSyncChip()}catch(e){}
-  if(UI.view!=='exam'){camClose();$('#stepper').hidden=true;$('#ctx').innerHTML='';$('#main').innerHTML=UI.view==='class'?classView():UI.view==='report'?reportView():UI.view==='bank'?itemBankView():UI.view==='qbanks'?banksView():UI.view==='qbank'?bankView():UI.view==='maketest'?makeTestView():classesView();persist();return}
+  if(UI.view!=='exam'){camClose();$('#stepper').hidden=true;$('#ctx').innerHTML='';$('#main').innerHTML=UI.view==='class'?classView():UI.view==='att'?attView():UI.view==='report'?reportView():UI.view==='bank'?itemBankView():UI.view==='qbanks'?banksView():UI.view==='qbank'?bankView():UI.view==='maketest'?makeTestView():classesView();persist();return}
   $('#stepper').hidden=false;syncClass();$('#ctx').innerHTML=ctxBar();
   if(S.step!==4)camClose();
   if(!canOpen(S.step)){let i=0;while(i<5&&stepDone(i))i++;S.step=Math.min(S.step,i)}
@@ -2193,6 +2220,91 @@ function copyExamRefresh(){
   const b=document.querySelector('[data-act=copyExamGo]');
   if(b){b.disabled=!picked.length||!raw;b.textContent=picked.length>1?`Make ${picked.length} copies`:'Make the copy'}
 }
+/* ================= attendance (v34) =================
+   LIB.att[classId+'|'+date] = {id, classId, date:'YYYY-MM-DD', marks:{rollKey:'P'|'L'|'A'|'E'}, updatedAt}
+   One record per class per day; taking it again on the same day edits that day. Synced through
+   Drive like the question banks (newest edit wins, a deleted day leaves a tombstone 'a:'+id).
+   The Drive lookup file carries it to Score Lookup, whose Bubble Tsek → Fill attendance turns
+   each day into a "DEC 16" column. */
+const ATT={P:{label:'Present',score:100},L:{label:'Late',score:75},A:{label:'Absent',score:50},E:{label:'Excused',score:100}};
+const ATT_KEYS=['P','L','A','E'];
+function attAll(){LIB.att=LIB.att||{};return LIB.att}
+function attOfClass(cid){return Object.values(attAll()).filter(a=>a.classId===cid).sort((a,b)=>b.date.localeCompare(a.date))}
+function attDayLabel(d,long){const p=String(d||'').split('-').map(Number);if(p.length<3||!p[0])return String(d||'');
+  return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-GB',long?{weekday:'short',day:'numeric',month:'short',year:'numeric'}:{weekday:'short',day:'numeric',month:'short'})}
+function attCounts(marks,students){const n={P:0,L:0,A:0,E:0};(students||[]).forEach(s=>{const m=marks[rollKey(s.roll)];if(m&&n[m]!==undefined)n[m]++});return n}
+function attPills(n){return `<span class="att-mini">${ATT_KEYS.map(k=>`<span class="att-${k.toLowerCase()}" title="${ATT[k].label}">${n[k]}</span>`).join('')}</span>`}
+function attGoBlock(c,past){
+  if(past)return '';const td=today(),done=!!attAll()[c.id+'|'+td];
+  return `<div style="margin:2px 0 16px"><button class="btn ${done?'':'primary'} att-go" data-act="attStart" data-d="${td}">✓ ${done?'Attendance taken today — tap to fix':'Take attendance'}</button>
+  <p class="help" style="margin:6px 0 0">Today · ${esc(attDayLabel(td,true))}</p></div>`;
+}
+function attClassBlock(c,past){
+  const days=attOfClass(c.id);
+  return `<h2 class="grp-h">Attendance <span class="dim" style="font-weight:400;font-size:.9rem">${days.length} day${days.length===1?'':'s'}</span></h2>
+  ${days.length?`<div class="att-days">${days.map(a=>`<button class="att-day ${UI.attJust===a.id?'just':''}" data-act="attStart" data-d="${a.date}"><span><b>${esc(attDayLabel(a.date))}</b><small>${UI.attJust===a.id?'Just saved':past?'Tap to view':'Tap to view or fix'}</small></span>${attPills(attCounts(a.marks,c.students))}</button>`).join('')}</div>
+  <p class="help" style="margin:6px 0 18px">Present · Late · Absent · Excused. To put these in your grades sheet: <b>Bubble Tsek → Fill attendance</b> in the sheet.</p>`
+  :`<p class="dim" style="margin:0 0 18px">No attendance taken yet.</p>`}`;
+}
+function attStartFor(c,date){
+  const rec=attAll()[c.id+'|'+date],marks={};
+  c.students.forEach(s=>{const k=rollKey(s.roll);marks[k]=(rec&&rec.marks[k])||'P'});
+  UI.att={classId:c.id,date:date,marks:marks,saved:!!rec,dirty:false};
+}
+function attView(){
+  const A=UI.att,c=A&&getClass(A.classId);if(!c){UI.view='classes';return classesView()}
+  const t=termOf(c.termId),past=t&&t.archived,n=attCounts(A.marks,c.students),list=[...c.students].sort(byStudentName);
+  return `<section class="panel">
+  <div class="head"><p class="eyebrow"><a href="#" data-act="goClasses">My classes</a> › <a href="#" data-act="attBack">${esc(c.section)}</a> › Attendance</p>
+    <h1>${past?'Attendance':A.saved?'Fix attendance':'Take attendance'}</h1></div>
+  <div class="field" style="max-width:320px;margin-bottom:4px"><label for="attDate">Date</label><input class="txt" type="date" id="attDate" value="${esc(A.date)}" ${past?'disabled':''}></div>
+  <p class="att-when">${esc(attDayLabel(A.date,true))}${A.saved?' <span class="pill">already saved — you are fixing it</span>':''}</p>
+  <div class="att-tally">${ATT_KEYS.map(k=>`<div class="att-${k.toLowerCase()}"><b id="attN${k}">${n[k]}</b>${ATT[k].label}</div>`).join('')}</div>
+  <p class="help" style="margin:0 0 8px">${past?'Past semester — view only.':'Everyone starts as Present. Tap L, A or E for anyone who isn’t.'}</p>
+  ${list.length?`<div class="att-list">${list.map(s=>{const k=rollKey(s.roll),m=A.marks[k]||'P';return `<div class="att-row is-${m.toLowerCase()}" data-attrow="${esc(k)}"><div class="att-nm"><b>${esc(s.name)}</b><small>${esc(s.roll)}</small></div><div class="att-btns">${ATT_KEYS.map(x=>`<button type="button" class="${x===m?'on':''}" data-act="attMark" data-r="${esc(k)}" data-m="${x}" aria-pressed="${x===m}" aria-label="${ATT[x].label}: ${esc(s.name)}" ${past?'disabled':''}>${x}</button>`).join('')}</div></div>`}).join('')}</div>`
+  :`<div class="card dim">No students in this class yet. Add the student list first.</div>`}
+  ${A.saved&&!past?`<p style="margin-top:16px"><button class="btn small danger" data-act="attDelete">Delete this day</button></p>`:''}
+  <div class="att-bar">${past?`<button class="btn" data-act="attBack">${ICON.back} Back</button>`
+    :`<button class="btn" data-act="attAllP">All present</button><button class="btn primary" data-act="attSave" ${list.length?'':'disabled'}>Save attendance</button>`}</div>
+  </section>`;
+}
+function attPaint(k){
+  const A=UI.att;if(!A)return;const c=getClass(A.classId);
+  if(k!=null){const row=document.querySelector(`[data-attrow="${k}"]`),m=A.marks[k];
+    if(row){row.className='att-row is-'+m.toLowerCase();row.querySelectorAll('button[data-m]').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}}
+  const n=attCounts(A.marks,c?c.students:[]);ATT_KEYS.forEach(x=>{const e=$('#attN'+x);if(e)e.textContent=n[x]});
+}
+function attToastUndo(msg){
+  toast(msg);const t=$('#toast');t.innerHTML=esc(msg)+'<button class="att-undo" data-act="attUndo">Undo</button>';
+  clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;UI.attUndo=null},7000);
+}
+Object.assign(ACT,{
+  attStart:b=>{const c=getClass(UI.classId);if(!c)return;attStartFor(c,b.dataset.d||today());UI.attJust=null;UI.view='att';render();window.scrollTo({top:0})},
+  attMark:b=>{const A=UI.att;if(!A)return;const k=b.dataset.r,m=b.dataset.m;if(A.marks[k]===m)return;A.marks[k]=m;A.dirty=true;attPaint(k)},
+  attAllP:()=>{const A=UI.att;if(!A)return;Object.keys(A.marks).forEach(k=>{if(A.marks[k]!=='P'){A.marks[k]='P';A.dirty=true;attPaint(k)}})},
+  attSave:()=>{const A=UI.att,c=A&&getClass(A.classId);if(!c)return;
+    const id=c.id+'|'+A.date,all=attAll(),prev=all[id]?JSON.parse(JSON.stringify(all[id])):null;
+    all[id]={id:id,classId:c.id,date:A.date,marks:Object.assign({},A.marks),updatedAt:Date.now()};libSave();
+    UI.attUndo={id:id,prev:prev};UI.attJust=id;UI.att=null;UI.view='class';render();window.scrollTo({top:0});
+    attToastUndo('Attendance saved · '+attDayLabel(A.date))},
+  attUndo:()=>{const u=UI.attUndo;if(!u)return;const all=attAll();
+    if(u.prev)all[u.id]=Object.assign(u.prev,{updatedAt:Date.now()});else delete all[u.id];
+    libSave();UI.attUndo=null;UI.attJust=null;$('#toast').hidden=true;if(UI.view==='class')render();toast(u.prev?'Back to how it was before':'Not saved — that day is removed')},
+  attBack:()=>{const A=UI.att,go=()=>{UI.att=null;UI.view='class';render();window.scrollTo({top:0})};
+    if(A&&A.dirty)confirmBox('Leave without saving?',`Your taps for ${esc(attDayLabel(A.date))} are not saved yet.`,[{label:'Leave without saving',cls:'danger',fn:go}]);else go()},
+  attDelete:()=>{const A=UI.att,c=A&&getClass(A.classId);if(!c)return;const id=c.id+'|'+A.date;
+    confirmBox(`Delete attendance for ${attDayLabel(A.date)}?`,'This removes the day from Bubble Tsek. If you already put it in your grades sheet, delete that date’s column there too.',
+      [{label:'Delete this day',cls:'danger',fn:()=>{delete attAll()[id];libSave();UI.att=null;UI.view='class';render();toast('Day deleted')}}])},
+});
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t||t.id!=='attDate'||!UI.att)return;
+  const A=UI.att,c=getClass(A.classId),v=t.value;if(!c||!v||v===A.date)return;
+  const rec=attAll()[c.id+'|'+v];
+  if(rec){attStartFor(c,v);toast('That day is already saved — showing it so you can fix it')}
+  else{A.date=v;A.saved=false}   // a new day keeps the taps made so far (handy if the date was wrong)
+  render();
+});
+
 function classView(){
   const c=getClass(UI.classId);if(!c){UI.view='classes';return classesView()}
   const t=termOf(c.termId),past=t&&t.archived,ex=examsOf(c.id);
@@ -2200,6 +2312,7 @@ function classView(){
   return `<section class="panel">
   <div class="head"><p class="eyebrow"><a href="#" data-act="goClasses">My classes</a> › ${esc(t?t.name:'')}</p>
     <h1>${esc(c.section)}</h1><p class="lede">${c.subject?esc(c.subject):'No subject'} · ${c.students.length} students${past?' · past semester (view only)':''}</p></div>
+  ${attGoBlock(c,past)}
   <div class="toolbar">
     ${past?'':`<button class="btn primary" data-act="newExamFor" data-id="${c.id}">+ New exam for this class</button>
     <button class="btn" data-act="pickClassCsv">${ICON.up} Upload student list</button>
@@ -2208,6 +2321,7 @@ function classView(){
     ${NATIVE?'':`<button class="btn" data-act="openReport" data-id="${c.id}">Score report</button>`}
     <button class="btn danger" data-act="delClass">Delete class</button>
   </div>
+  ${attClassBlock(c,past)}
   <h2 class="grp-h">Exams <span class="dim" style="font-weight:400;font-size:.9rem">${ex.length}</span></h2>
   ${ex.length?`<div class="tbl-wrap" style="margin-bottom:18px"><table><thead><tr><th>Exam</th><th>Date</th><th class="num">Scanned</th><th class="num">Average</th><th></th></tr></thead><tbody>
     ${ex.map(x=>`<tr><td><b>${esc(x.data.exam.name||'Untitled exam')}</b>${x.id===S.id?' <span class="pill acc">open</span>':''}</td><td>${esc(x.data.exam.date||'')}</td><td class="num">${x.summary.n} / ${c.students.length}</td><td class="num">${x.summary.n?fmt(x.summary.avg)+' / '+fmt(x.summary.max):'—'}</td>
@@ -2390,7 +2504,7 @@ Object.assign(ACT,{
   goClasses:()=>{persist();UI.view='classes';UI.termView=UI.termView||LIB.curTerm;render();window.scrollTo({top:0})},
   viewCurTerm:()=>{UI.termView=LIB.curTerm;render()},
   backToExam:()=>{UI.view='exam';render();window.scrollTo({top:0})},
-  openClass:b=>{persist();UI.classId=b.dataset.id;UI.view='class';render();window.scrollTo({top:0})},
+  openClass:b=>{persist();UI.classId=b.dataset.id;UI.attJust=null;UI.view='class';render();window.scrollTo({top:0})},
   openExam:b=>openExam(b.dataset.id),
   keyFromBank:()=>{
     if(hasResults()){toast('This exam already has scanned sheets, so its questions can no longer be changed.','bad');return}
@@ -2540,7 +2654,7 @@ Object.assign(ACT,{
     libSave();if(S.classId)syncClass();closeModal();UI.view='class';render();toast('Class saved');
   },
   delClass:()=>{const c=getClass(UI.classId),ex=examsOf(c.id);confirmBox(`Delete ${c.section}?`,`This deletes the class list and its ${ex.length} exam${ex.length===1?'':'s'}, scores and pictures from this device.`,[{label:'Delete class',cls:'danger',fn:()=>{
-    ex.forEach(x=>{delete LIB.exams[x.id];PicDB.delPrefix(x.id+'|').catch(()=>{})});LIB.classes=LIB.classes.filter(x=>x.id!==c.id);
+    ex.forEach(x=>{delete LIB.exams[x.id];PicDB.delPrefix(x.id+'|').catch(()=>{})});Object.keys(attAll()).forEach(k=>{if(attAll()[k].classId===c.id)delete attAll()[k]});LIB.classes=LIB.classes.filter(x=>x.id!==c.id);
     if(S.classId===c.id||ex.some(x=>x.id===S.id))S=newExamState(null);libSave();UI.view='classes';render();toast('Class deleted')}}])},
   addStudent:()=>{UI.editStudent=-1;formModal('Add student',studentFormBody('',''),'Add','doSaveStudent')},
   editStudent:b=>{const c=getClass(UI.classId),s=c.students[+b.dataset.i];UI.editStudent=+b.dataset.i;formModal('Edit student',studentFormBody(s.name,s.roll),'Save','doSaveStudent')},
@@ -2641,7 +2755,7 @@ const hash36=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(
 
 /* --- library bookkeeping: tombstones + picture timestamps (synced) --- */
 function ensureSyncFields(){LIB.tomb=LIB.tomb||{};LIB.picMeta=LIB.picMeta||{};LIB.drivePics=LIB.drivePics||{};LIB.savedAt=LIB.savedAt||Date.now();LIB.known=LIB.known||knownIds()}
-function knownIds(){return [...LIB.classes.map(c=>'c:'+c.id),...Object.keys(LIB.exams).map(id=>'x:'+id),...LIB.terms.map(t=>'t:'+t.id),...Object.keys(LIB.banks||{}).map(id=>'b:'+id)]}
+function knownIds(){return [...LIB.classes.map(c=>'c:'+c.id),...Object.keys(LIB.exams).map(id=>'x:'+id),...LIB.terms.map(t=>'t:'+t.id),...Object.keys(LIB.banks||{}).map(id=>'b:'+id),...Object.keys(LIB.att||{}).map(id=>'a:'+id)]}
 function libSave(){
   if(LIB.tomb){const now=Date.now(),cur=new Set(knownIds());(LIB.known||[]).forEach(k=>{if(!cur.has(k))LIB.tomb[k]=now});LIB.known=[...cur];LIB.savedAt=now}
   try{localStorage.setItem(LIB_KEY,JSON.stringify(LIB))}catch(e){storageFull()}
@@ -2832,6 +2946,10 @@ function mergeLib(remote){
   const rb=remote.banks||{};L.banks=L.banks||{};
   Object.values(rb).forEach(b=>{const lb=L.banks[b.id];if(!lb){if(alive('b:'+b.id,b.updatedAt)){L.banks[b.id]=b;changed=true}}else if((b.updatedAt||0)>(lb.updatedAt||0)){L.banks[b.id]=b;changed=true}});
   Object.keys(L.banks).forEach(id=>{if(!alive('b:'+id,L.banks[id].updatedAt)){delete L.banks[id];changed=true}});
+  // attendance days (v34): same rule as banks
+  const ra=remote.att||{};L.att=L.att||{};
+  Object.values(ra).forEach(a=>{const la=L.att[a.id];if(!la){if(alive('a:'+a.id,a.updatedAt)){L.att[a.id]=a;changed=true}}else if((a.updatedAt||0)>(la.updatedAt||0)){L.att[a.id]=a;changed=true}});
+  Object.keys(L.att).forEach(id=>{if(!alive('a:'+id,L.att[id].updatedAt)){delete L.att[id];changed=true}});
   L.tomb=tomb;L.known=knownIds();
   return changed;
 }
@@ -2844,7 +2962,13 @@ function buildLookupIndex(){
     Object.values(d.results).forEach(r=>{const st=byRoll[r.roll];const k=x.id+'|'+rollKey(r.roll);
       out.push({term:t?t.name:'',subject:c.subject,section:c.section,exam:d.exam.name,date:d.exam.date,name:st?st.name:'',roll:r.roll,
         score:resScore(r,d.cfg,keyForRes(d,r)),maxScore:d.cfg.q*d.cfg.mc,fileId:LIB.drivePics[k]?LIB.drivePics[k].id:null,updatedAt:r.at||x.updatedAt})})});
-  return {generatedAt:new Date().toISOString(),account:Sync.cfg.email,entries:out};
+  // v34: attendance for Score Lookup's Fill attendance (one row per student per day)
+  const att=[];
+  Object.values(LIB.att||{}).forEach(a=>{const c=getClass(a.classId);if(!c)return;const t=termOf(c.termId);
+    const byRk={};c.students.forEach(s=>{byRk[rollKey(s.roll)]=s});
+    Object.keys(a.marks||{}).forEach(rk=>{const st=byRk[rk],m=a.marks[rk];if(!st||!ATT[m])return;
+      att.push({term:t?t.name:'',subject:c.subject,section:c.section,date:a.date,name:st.name,roll:st.roll,mark:m,score:ATT[m].score,updatedAt:a.updatedAt||0})})});
+  return {generatedAt:new Date().toISOString(),account:Sync.cfg.email,entries:out,attendance:att};
 }
 
 /* --- one full sync --- */
