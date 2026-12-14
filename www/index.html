@@ -359,7 +359,7 @@ const AV={u0:7,u1:183,v0:-3,v1:207};                         // usable answer ar
 const CODE={n:34,cw:3.2,x0:(190-34*3.2)/2};
 const VER={n:3,cw:3.2,x0:22};   // marker cell + 2 bits, left of the code strip (A=00, B=01). Missing = version A.
 const VLET='AB';
-const APP_VER='30';
+const APP_VER='31';
 /* ===== The teacher's ORIGINAL sheet (pre-Bubble Tsek form): 3-digit roll, 20 items, A–E, 3×5 grid of squares, no code strip.
    Measured from "answer sheet 20.pdf" (710×1010 px image, 0.19909 mm/px). Coordinates are mm from the top-left square's centre. */
 /* ===== The school's pre-printed sheets. Two families, both measured from the school's own PDFs:
@@ -453,7 +453,7 @@ function oldCfg(T){const c=S&&S.cfg||{};return {roll:3,q:T.cfg.q,opt:5,mc:c.mc||
 const SMAX=1.8, VSTRETCH=1.5, HSTRETCH=1.4, GH=33.8, RB=77, GAP=1.2;
 const MARK_MIN={1:0.16,2:0.25,3:0.38};
 const FIELDS={
-  roll:{label:'ID digits to shade',min:2,max:6,step:1,help:'Students shade the last 6 digits of their student number. Change this only for an older sheet.',layout:true},
+  roll:{label:'ID digits to shade',min:2,max:6,step:1,help:'Students shade the last 4 digits of their student number. Change this only for an older sheet.',layout:true},
   q:{label:'Number of questions',min:1,max:100,step:1,help:'From 1 to 100 questions.',layout:true},
   opt:{label:'Choices per question',min:2,max:5,step:1,help:'2 to 5 choices.',layout:true},
   mc:{label:'Points for a correct answer',min:0.5,max:20,step:0.5,help:'From 0.5 to 20.'},
@@ -825,7 +825,7 @@ const STORE='bubbletsek.v1';
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function fresh(){return {step:0,sheetReady:false,cfg:{roll:6,q:20,opt:4,mc:1,mi:0},key:Array(20).fill(null),keyFrom:'',exam:{name:'',section:'',date:today()},students:[],listName:'',results:{},sens:2,tab:'scores',sortBy:'name',autoSave:false,sound:true}}
+function fresh(){return {step:0,sheetReady:false,cfg:{roll:4,q:20,opt:4,mc:1,mi:0},key:Array(20).fill(null),keyFrom:'',exam:{name:'',section:'',date:today()},students:[],listName:'',results:{},sens:2,tab:'scores',sortBy:'name',autoSave:false,sound:true}}
 function load(){try{const t=localStorage.getItem(STORE);if(t)return Object.assign(fresh(),JSON.parse(t))}catch(e){}return fresh()}
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){storageFull()}try{if(typeof libSaveExam==='function')libSaveExam()}catch(e){}}
 let S=load();
@@ -1982,7 +1982,7 @@ const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const normKey=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const ID_HEAD=h=>h.includes('ROLL')||h.includes('ID')||h.includes('STUDENT NO')||h.includes('STUDENT NUMBER');
 /* a pasted full student number is stored as the digits the sheet actually asks for */
-const ID_MAX=6;
+const ID_MAX=4;
 function shortenId(v){const d=String(v==null?'':v).replace(/\D/g,'');return d.length>ID_MAX?d.slice(-ID_MAX):d}
 const rollKey=r=>String(r).replace(/\D/g,'').replace(/^0+(?=\d)/,'');
 const GLOBAL_KEYS=['sens','autoSave','sound','markPics','sortBy'];
@@ -2018,6 +2018,9 @@ function newExamState(classId){
   const g={};GLOBAL_KEYS.forEach(k=>g[k]=S[k]);
   const n=Object.assign(fresh(),g,{id:uid('x'),termId:LIB.curTerm,classId:classId||null});
   const prevCfg=S.cfg;if(prevCfg)n.cfg={...prevCfg};
+  /* v31: a new exam always starts on the current ID length (last 4 digits), even when the
+     previous exam was an older 6-digit one. School sheets keep their fixed 3 digits. */
+  if(!n.cfg.tpl)n.cfg.roll=ID_MAX;
   n.key=Array(n.cfg.q).fill(null);
   return n;
 }
