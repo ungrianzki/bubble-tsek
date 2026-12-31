@@ -224,6 +224,33 @@ td.keycol{background:var(--ok-soft);color:var(--ok);font-weight:600}
 .att-bar{position:sticky;bottom:0;z-index:5;display:flex;gap:10px;margin:18px -22px -22px;padding:12px 22px calc(14px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r);box-shadow:0 -6px 18px rgba(21,32,43,.07)}
 @media (max-width:560px){.att-bar{margin:16px -16px -16px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}}
 .att-bar{flex-wrap:wrap}.att-bar .btn{flex:1 1 auto;padding-inline:12px}.att-bar .btn.teal{flex-grow:1.6}
+/* ---------- top buttons, home page and phone exam list (v36) ---------- */
+.top{display:block}.brand{margin-bottom:10px}.brand small{display:none}
+.nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.nav button{min-height:48px;padding:4px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:.88rem;line-height:1.2;cursor:pointer}
+.nav button:hover{border-color:var(--ink)}.nav button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.nav .ok{color:var(--ok)}.nav .warn{color:var(--warn);background:var(--warn-soft)}.nav .bad{color:var(--bad);background:var(--bad-soft)}.nav .busy{color:var(--accent)}
+@media (max-width:480px){html:not(.native) .nav{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.home-hd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:14px}.home-hd h1{font-size:1.35rem}
+.home-hd .txt{min-height:44px;padding:8px 10px;font-size:.92rem;max-width:280px!important}
+@media (max-width:640px){.home-hd .txt{max-width:100%!important}}
+.sec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
+.sec-card{display:flex;flex-direction:column;gap:3px;min-width:0;text-align:left;padding:10px 8px 10px 10px;border:1.5px solid var(--accent);border-radius:12px;background:var(--accent-soft);color:var(--ink);cursor:pointer}
+.sec-card:hover{filter:brightness(.98)}.sec-card>*{max-width:100%}.sec-card b{font-size:1.1rem;line-height:1.25}.sec-card span{font-size:.72rem;line-height:1.35}.sec-card .n{color:var(--muted);margin-top:auto}
+.sec-grid.one{grid-template-columns:minmax(0,1fr)}.sec-grid.one .sec-card>*{overflow-wrap:anywhere}
+.mgmt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.mgmt .btn{min-height:50px;padding:6px 8px;font-size:.92rem;font-weight:600;min-width:0;overflow-wrap:anywhere}.mgmt>:last-child:nth-child(odd){grid-column:1/-1}
+.mgmt.in{margin:0 0 16px;padding-top:0;border-top:0}
+@media (min-width:820px){.sec-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.sec-card{padding:12px 14px}.sec-card span{font-size:.8rem}.mgmt{grid-template-columns:repeat(4,minmax(0,1fr))}.mgmt.in{grid-template-columns:repeat(5,minmax(0,1fr))}.mgmt>:last-child:nth-child(odd){grid-column:auto}}
+.loose{width:100%;margin-top:14px;border-style:dashed}
+.ex-list{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
+.ex-row{border-bottom:1px solid var(--line)}.ex-row:last-child{border-bottom:0}
+.ex-line{display:flex;align-items:center;gap:6px;padding-right:8px}.ex-line.subj{justify-content:space-between;gap:10px;min-height:52px;padding:6px 12px;border-bottom:1px solid var(--line)}.ex-line.subj:last-child{border-bottom:0}.ex-line.subj b{min-width:0;overflow-wrap:anywhere;font-size:.92rem}.ex-line.subj small{color:var(--muted);white-space:nowrap}
+.ex-open{flex:1;min-width:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;padding:11px 4px 11px 12px;min-height:56px}.ex-open:hover{background:var(--surface2)}
+.ex-open b{display:block;overflow-wrap:anywhere}.ex-open small{color:var(--muted);font-size:.8rem}
+.ex-btn{flex:none;min-height:44px;padding:4px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:.88rem;cursor:pointer}.ex-btn.dots{width:44px;padding:0;font-size:1.2rem;line-height:1}
+.ex-more{padding:0 12px 12px}.ex-more .btn{width:100%}
+.stack{display:grid;gap:10px;margin-top:18px}.stack .btn{min-height:54px}
 /* ---------- class buttons, calendar and recitation (v35) ---------- */
 .cls-acts{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:10px;margin:2px 0 14px}
 .cls-acts .btn{min-height:56px;font-size:1.05rem}
@@ -394,7 +421,7 @@ td.keycol{background:var(--ok-soft);color:var(--ok);font-weight:600}
       <div class="logo" aria-hidden="true"><i></i><i class="f"></i><i></i><i class="f"></i><i></i><i></i></div>
       <div><b>Bubble Tsek</b><small>Bubble sheet checker for teachers</small></div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="sync-chip idle" id="syncChip" data-act="syncChip" hidden></button><button class="btn small" data-act="goBanks" id="btnBanks">Question banks</button><button class="btn small" data-act="goClasses" id="btnClasses">My classes</button><button class="btn small" data-act="newExam" id="btnNew">New exam</button></div>
+    <nav class="nav" aria-label="Main"><button class="idle" id="syncChip" data-act="syncChip">Sync</button><button data-act="goBanks" id="btnBanks">Question banks</button><button data-act="goClasses" id="btnClasses">My classes</button><button data-act="newExam" id="btnNew">New exam</button></nav>
   </header>
   <div id="ctx"></div>
   <nav class="stepper" id="stepper" aria-label="Steps"></nav>
@@ -417,7 +444,7 @@ const AV={u0:7,u1:183,v0:-3,v1:207};                         // usable answer ar
 const CODE={n:34,cw:3.2,x0:(190-34*3.2)/2};
 const VER={n:3,cw:3.2,x0:22};   // marker cell + 2 bits, left of the code strip (A=00, B=01). Missing = version A.
 const VLET='AB';
-const APP_VER='35';
+const APP_VER='36';
 /* ===== The teacher's ORIGINAL sheet (pre-Bubble Tsek form): 3-digit roll, 20 items, A–E, 3×5 grid of squares, no code strip.
    Measured from "answer sheet 20.pdf" (710×1010 px image, 0.19909 mm/px). Coordinates are mm from the top-left square's centre. */
 /* ===== The school's pre-printed sheets. Two families, both measured from the school's own PDFs:
@@ -905,7 +932,7 @@ const keyWord=v=>isBonus(v)?'Bonus':keyLet(v);
 const bonusCount=v=>keyOf(v).filter((x,i)=>i<S.cfg.q&&isBonus(x)).length;
 const curVer=()=>versCount()>1?(UI.keyVer||0):0;
 const curKey=()=>keyOf(curVer());
-const keyCountOf=v=>keyOf(v).filter((x,i)=>i<S.cfg.q&&(isBonus(x)||(x>=0&&x<S.cfg.opt))).length;
+const keyCountOf=v=>keyOf(v).filter((x,i)=>i<S.cfg.q&&(isBonus(x)||(x!=null&&x>=0&&x<S.cfg.opt))).length;
 const keyDoneOf=v=>keyOf(v).length>=S.cfg.q&&keyCountOf(v)===S.cfg.q;
 const keyCount=()=>keyCountOf(curVer());
 const keyComplete=()=>{for(let v=0;v<versCount();v++)if(!keyDoneOf(v))return false;return true};
@@ -1435,10 +1462,10 @@ async function sheetDocxBytes(cfg,vs){
 /* ================= render ================= */
 function render(){
   try{paintSyncChip()}catch(e){}
-  if(UI.view!=='exam'){camClose();$('#stepper').hidden=true;$('#ctx').innerHTML='';$('#main').innerHTML=UI.view==='class'?classView():UI.view==='att'?attView():UI.view==='atts'?attHomeView():UI.view==='recs'?recHomeView():UI.view==='rec'?recView():UI.view==='report'?reportView():UI.view==='bank'?itemBankView():UI.view==='qbanks'?banksView():UI.view==='qbank'?bankView():UI.view==='maketest'?makeTestView():classesView();persist();return}
-  $('#stepper').hidden=false;syncClass();$('#ctx').innerHTML=ctxBar();
+  if(UI.view!=='exam'){camClose();$('#stepper').hidden=true;$('#ctx').innerHTML='';$('#main').innerHTML=UI.view==='class'?classView():UI.view==='att'?attView():UI.view==='atts'?attHomeView():UI.view==='recs'?recHomeView():UI.view==='rec'?recView():UI.view==='report'?reportView():UI.view==='bank'?itemBankView():UI.view==='qbanks'?banksView():UI.view==='qbank'?bankView():UI.view==='maketest'?makeTestView():classesView();paintNav();if(UI.view==='classes')fitCards();persist();return}
+  paintNav();$('#stepper').hidden=false;syncClass();$('#ctx').innerHTML=ctxBar();
   if(S.step!==4)camClose();
-  if(!canOpen(S.step)){let i=0;while(i<5&&stepDone(i))i++;S.step=Math.min(S.step,i)}
+  if(!canOpen(S.step)&&!(S.step===5&&hasResults())){let i=0;while(i<5&&stepDone(i))i++;S.step=Math.min(S.step,i)}
   $('#stepper').innerHTML='<ol>'+STEPS.map((t,i)=>{const cur=i===S.step,done=stepDone(i)&&!cur;
     return `<li><button class="st ${cur?'cur':''} ${done?'done':''}" data-act="go" data-i="${i}" ${canOpen(i)?'':'disabled'} ${cur?'aria-current="step"':''}><span class="st-b">${done?'✓':i+1}</span><span class="st-t">${t}</span></button></li>`}).join('')+'</ol>';
   $('#main').innerHTML=VIEW[S.step]();
@@ -1834,6 +1861,11 @@ function optionAnalysis(st){
   <td class="c">${r.blank}</td><td class="c">${r.multi}</td><td class="num">${pct(r.right,r.n)}</td><td>${r.diff}</td><td class="num">${r.D==null?'—':r.D.toFixed(2)}</td><td>${r.disc}</td>
   <td><span class="pill ${r.remark==='Bonus'?'acc':r.remark==='Keep'?'ok':r.remark==='Improve'?'warn':r.remark.startsWith('Need')?'':'bad'}">${r.remark}</span>${r.unused.length?` <small class="dim">No one chose ${r.unused.join(', ')}</small>`:''}</td></tr>`).join('')}</tbody></table></div>`;
 }
+function keyGapNote(){
+  if(!Object.values(S.results||{}).some(r=>!isManual(r)))return '';   // only typed-in scores: the key is not used
+  const out=[];for(let v=0;v<versCount();v++){const k=keyOf(v),m=[];for(let i=0;i<S.cfg.q;i++)if(k[i]==null)m.push(i+1);if(m.length)out.push((versCount()>1?'Version '+VLET[v]+': ':'')+'question'+(m.length>1?'s ':' ')+(m.length>12?m.slice(0,12).join(', ')+' and '+(m.length-12)+' more':m.join(', ')))}
+  return out.length?`<div class="alert bad"><b>The answer key is not finished.</b> No answer yet for ${esc(out.join('; '))}. Everyone is marked wrong there. ${isPastExam()?'':'Add the missing answers and all scores are corrected by themselves.<div style="margin-top:8px"><button class="btn small" data-act="go" data-i="1">Fix the answer key</button></div>'}</div>`:'';
+}
 function resultsView(){
   const multi=versCount()>1&&S.tab!=='scores';
   UI.verView=null;
@@ -1843,7 +1875,7 @@ function resultsView(){
   const body=(multi?verFilterBar():'')+(S.tab==='option'?'':sortBar())+(S.tab==='student'?studentAnalysis(stv):S.tab==='option'?optionAnalysis(stv):scoresTable(st));
   return `<section class="panel">
   <div class="head">${eyebrow(5)}<h1>Results: ${esc(S.exam.name)}</h1><p class="lede">${esc(S.exam.section)} · ${esc(S.exam.date)} · ${layoutText(S.cfg)} · +${fmt(S.cfg.mc)} correct${S.cfg.mi?`, −${fmt(S.cfg.mi)} wrong`:''}</p></div>
-  <div class="tiles"><div class="tile"><small>Scanned</small><b>${st.n}<span> / ${S.students.length}</span></b></div><div class="tile"><small>Average</small><b>${st.n?fmt(st.mean):'—'}<span> / ${mx}</span></b></div><div class="tile"><small>Highest</small><b>${st.n?fmt(st.hi):'—'}<span> / ${mx}</span></b></div><div class="tile"><small>Lowest</small><b>${st.n?fmt(st.lo):'—'}<span> / ${mx}</span></b></div></div>
+  ${keyGapNote()}<div class="tiles"><div class="tile"><small>Scanned</small><b>${st.n}<span> / ${S.students.length}</span></b></div><div class="tile"><small>Average</small><b>${st.n?fmt(st.mean):'—'}<span> / ${mx}</span></b></div><div class="tile"><small>Highest</small><b>${st.n?fmt(st.hi):'—'}<span> / ${mx}</span></b></div><div class="tile"><small>Lowest</small><b>${st.n?fmt(st.lo):'—'}<span> / ${mx}</span></b></div></div>
   <div class="big-actions">
     ${NATIVE?`<button class="btn primary" data-act="shareExcel" ${st.n?'':'disabled'}>${ICON.share} Share results (Excel)</button>`:`<button class="btn primary" data-act="dlExcel" ${st.n?'':'disabled'}>${ICON.dl} Download results (Excel)</button>`}
     <button class="btn" data-act="chartsExcel" ${st.n?'':'disabled'}>${NATIVE?ICON.share:ICON.dl} Charts (Excel)</button>
@@ -2174,32 +2206,58 @@ function termSelect(){
   return `<select class="txt" id="termSel" data-term aria-label="Semester" style="max-width:260px">${LIB.terms.map(t=>`<option value="${t.id}" ${t.id===UI.termView?'selected':''}>${esc(t.name)}${t.archived?' (past)':''}</option>`).join('')}</select>`;
 }
 function classesView(){
-  UI.termView=UI.termView||LIB.curTerm;
-  const t=termOf(UI.termView)||curTerm(),past=t.archived,cls=classesOf(t.id);
-  const subjects=[...t.subjects];cls.forEach(c=>{if(c.subject&&!subjects.includes(c.subject))subjects.push(c.subject)});
-  const groups=subjects.map(s=>({s,list:cls.filter(c=>c.subject===s)}));
-  const noSub=cls.filter(c=>!c.subject);if(noSub.length)groups.push({s:'',list:noSub});
-  return `<section class="panel">
-  <div class="head" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end">
-    <div><p class="eyebrow">My classes</p><h1>${esc(t.name)}</h1><p class="lede">${cls.length} class${cls.length===1?'':'es'} · ${subjects.length} subject${subjects.length===1?'':'s'}${past?' · past semester (view only)':''}</p></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${termSelect()}${past?'':`<button class="btn small" data-act="newTerm">Start new semester</button>`}</div>
-  </div>
-  ${past?`<div class="alert warn">This is a past semester. You can open classes, results and pictures, but you can’t scan new sheets. <button class="btn small" data-act="viewCurTerm">Go to current semester</button></div>`:`
-  <div class="toolbar">
-    <button class="btn primary" data-act="pickClasses">${ICON.up} Upload class lists (CSV, all sections)</button>
-    <button class="btn" data-act="newClass">+ New class</button>
-    <button class="btn" data-act="addSubject">+ Add subject</button>
-    <button class="btn" data-act="dlClassesEx">${ICON.dl} Example CSV</button>
-    <button class="btn" data-act="syncOpen">Google Drive sync</button>
-    <button class="btn" data-act="bank">Item bank</button>
-    ${NATIVE?'':'<button class="btn" data-act="goBanks">Question banks</button>'}
-    <button class="btn" data-act="backup">Backup &amp; restore</button>
-  </div>`}
-  ${groups.map(g=>`<h2 class="grp-h">${g.s?esc(g.s):'No subject'} <span class="dim" style="font-weight:400;font-size:.9rem">${g.list.length} class${g.list.length===1?'':'es'}</span></h2>
-    ${g.list.length?`<div class="cls-grid">${g.list.map(c=>{const ex=examsOf(c.id);return `<button class="cls-card" data-act="openClass" data-id="${c.id}"><b>${esc(c.section)}</b><span>${c.students.length} student${c.students.length===1?'':'s'}</span><span>${ex.length} exam${ex.length===1?'':'s'}</span></button>`}).join('')}</div>`:`<p class="dim" style="margin:0 0 14px">No classes yet${past?'':' — upload a CSV or tap “New class”'}.</p>`}`).join('')}
-  <div class="actions"><button class="btn" data-act="backToExam">${ICON.back} Back to current exam</button><button class="btn primary" data-act="newExam" ${past?'disabled':''}>+ New exam</button></div>
+  if(!termOf(UI.termView))UI.termView=LIB.curTerm;   // e.g. after restoring a backup
+  const t=termOf(UI.termView)||curTerm(),past=t.archived;
+  /* v36: sections first, each with its own subject; no subject headings, so unused subjects do not show */
+  const cls=classesOf(t.id).sort((a,b)=>(a.subject||'~').localeCompare(b.subject||'~')||a.section.localeCompare(b.section,'en',{numeric:true,sensitivity:'base'}));
+  const loose=!past&&S.termId===t.id&&!S.classId&&(S.sheetReady||S.exam.name.trim()||hasResults());   // an exam started without a class must stay reachable
+  const mb=(act,label)=>`<button class="btn" data-act="${act}">${label}</button>`;
+  return `<section class="panel home">
+  <div class="home-hd"><h1>My classes</h1>${termSelect()}</div>
+  ${past?`<div class="alert warn">Past semester, view only. <button class="btn small" data-act="viewCurTerm">Go to current semester</button></div>`:''}
+  ${cls.length?`<div class="sec-grid" id="secGrid">${cls.map(c=>`<button class="sec-card" data-act="openClass" data-id="${c.id}"><b>${esc(c.section)}</b><span>${esc(c.subject||'No subject')}</span><span class="n">${c.students.length} student${c.students.length===1?'':'s'}</span></button>`).join('')}</div>`
+  :`<div class="card dim">${past?'No classes in this semester.':NATIVE?'No classes here yet. Add your classes on the computer, then tap the sync button at the top.':'No classes yet. Tap <b>Upload class lists</b> or <b>New class</b>.'}</div>`}
+  ${loose?`<button class="btn loose" data-act="backToExam">Continue ${esc(S.exam.name.trim()||'your exam')} (no class yet)</button>`:''}
+  <div class="mgmt">${NATIVE||past?'':mb('pickClasses','Upload class lists')+mb('newClass','New class')+mb('subjects','Subjects')+mb('dlClassesEx','Example CSV')+mb('newTerm','New semester')}${NATIVE?'':mb('bank','Item bank')+mb('goBanks','Question banks')}${mb('backup','Backup &amp; restore')}</div>
   </section>`;
 }
+/* one card per row when large text would not fit two side by side */
+function fitCards(){const g=$('#secGrid');if(!g)return;g.classList.remove('one');if([...g.querySelectorAll('.sec-card>*')].some(e=>e.scrollWidth>e.clientWidth+1))g.classList.add('one')}
+window.addEventListener('resize',fitCards);
+function paintNav(){
+  const v=UI.view,on={btnClasses:v==='classes',btnBanks:v==='qbanks'||v==='qbank'||v==='maketest'};
+  Object.keys(on).forEach(id=>{const b=document.getElementById(id);if(b){b.classList.toggle('on',on[id]);if(on[id])b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});
+}
+/* phone: exams as a list. Tap = open, Copy always visible, Delete behind the three dots */
+const SMALL=()=>NATIVE||window.innerWidth<=640;
+function examDay(d){const p=String(d||'').split('-').map(Number);return p.length===3&&p[0]?new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''}
+function examListView(c,ex){
+  return `<div class="ex-list">${ex.map(x=>{const nm=esc(x.data.exam.name||'Untitled exam'),d=examDay(x.data.exam.date);return `<div class="ex-row"><div class="ex-line"><button class="ex-open" data-act="openExam" data-id="${x.id}"><b>${nm}</b><small>${d?esc(d)+' · ':''}${x.summary.n}/${c.students.length} scanned</small></button><button class="ex-btn" data-act="copyExam" data-id="${x.id}" aria-label="Copy ${nm}">Copy</button><button class="ex-btn dots" data-act="exMore" data-id="${x.id}" aria-expanded="false" aria-label="More for ${nm}">⋯</button></div><div class="ex-more" id="exm-${x.id}" hidden><button class="btn danger" data-act="delExam" data-id="${x.id}">Delete this exam</button></div></div>`}).join('')}</div>`;
+}
+function copiedModal(made){
+  const one=made.length===1,lab=m=>m.ready?'Start scanning':'Open the exam';
+  openModal(`<h2 style="margin:0">Copied to ${one?esc(made[0].sec):made.length+' sections'}</h2><div class="stack">${made.map((m,i)=>`<button class="btn ${i?'':'primary'}" data-act="copyScan" data-id="${m.id}">${lab(m)}${one?'':' '+esc(m.sec)}</button>`).join('')}<button class="btn" data-act="closeModal">Scan later</button></div>`);
+}
+/* ---------- subjects (computer only): add, or remove the ones no class uses ----------
+   A removed subject is remembered in term.subjOff {NAME:time} (and a re-added one in term.subjOn), so an
+   older copy on another device cannot bring it back. A subject that a class uses is never removed. */
+const subjUsed=(t,s)=>LIB.classes.filter(c=>c.termId===t.id&&c.subject===s).length;
+function addSubj(t,v){if(!v)return;if(!t.subjects.includes(v))t.subjects.push(v);if(t.subjOff&&t.subjOff[v]){t.subjOn=t.subjOn||{};t.subjOn[v]=Date.now()}}
+function subjMerge(lt,rt){['subjOff','subjOn'].forEach(k=>{const r=rt[k];if(!r)return;const l=lt[k]=lt[k]||{};Object.keys(r).forEach(n=>{if((r[n]||0)>(l[n]||0))l[n]=r[n]})})}
+function subjTidy(t){const off=t.subjOff;if(!off)return;t.subjects=t.subjects.filter(s=>!(off[s]&&off[s]>((t.subjOn||{})[s]||0))||subjUsed(t,s))}
+function subjectsPanel(){
+  const t=curTerm();
+  openModal(`<h2>Subjects</h2><p class="dim" style="margin:0 0 10px">${esc(t.name)}</p>
+  ${t.subjects.length?`<div class="ex-list">${t.subjects.map((s,i)=>{const n=subjUsed(t,s);return `<div class="ex-line subj"><b>${esc(s)}</b>${n?`<small>${n} class${n===1?'':'es'}</small>`:`<button class="btn small danger" data-act="subjDel" data-i="${i}" aria-label="Remove ${esc(s)}">Remove</button>`}</div>`}).join('')}</div>`:'<p class="dim">No subjects yet.</p>'}
+  <div class="field" style="margin-top:14px"><label for="asName">Add a subject</label><input class="txt" id="asName" autocomplete="off" placeholder="e.g. WEB DEVELOPMENT"></div>
+  <div class="actions" style="justify-content:flex-end"><button class="btn" data-act="closeModal">Done</button><button class="btn primary" data-act="doAddSubject">Add subject</button></div>`);
+}
+Object.assign(ACT,{
+  subjects:()=>subjectsPanel(),
+  subjDel:b=>{const t=curTerm(),s=t.subjects[+b.dataset.i];if(!s||subjUsed(t,s))return;t.subjects=t.subjects.filter(x=>x!==s);t.subjOff=t.subjOff||{};t.subjOff[s]=Date.now();libSave();render();subjectsPanel();toast(s+' removed')},
+  exMore:b=>{const m=document.getElementById('exm-'+b.dataset.id);if(!m)return;m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)},
+  copyScan:b=>{const id=b.dataset.id;closeModal();openExam(id);if(S.step===4&&S.id===id)camStart()},
+});
 /* ---------- copy an exam to other classes ----------
    The same quiz usually goes to several sections. A copy carries the sheet layout, the answer
    key (both versions, bonus items included), the scoring and the question-bank link. It does
@@ -2209,7 +2267,7 @@ const byClassName=(a,b)=>String(a&&a.section||'').localeCompare(String(b&&b.sect
 function keyDoneIn(d){
   const q=(d.cfg&&d.cfg.q)||0,opt=(d.cfg&&d.cfg.opt)||0,vers=Math.max(1,Math.min(2,d.vers||1));
   if(!q)return false;
-  const ok=k=>Array.isArray(k)&&k.length>=q&&k.filter((x,i)=>i<q&&(isBonus(x)||(x>=0&&x<opt))).length===q;
+  const ok=k=>Array.isArray(k)&&k.length>=q&&k.filter((x,i)=>i<q&&(isBonus(x)||(x!=null&&x>=0&&x<opt))).length===q;
   return ok(d.key)&&(vers<2||ok(d.keyB));
 }
 function copyTargets(exceptId){
@@ -2436,6 +2494,7 @@ function recMerge(l,r){
 }
 function recAfterSync(){
   if(!$('#modal').hidden)return;
+  if(UI.view==='classes'||UI.view==='class'){if(document.activeElement&&document.activeElement.id==='termSel')return;const y=window.scrollY;render();window.scrollTo(0,y);return}   // PC changes show at once
   if(UI.view==='recs'||UI.view==='atts'||(UI.view==='rec'&&!recAll()[UI.recId])){if(UI.view==='rec')UI.view='recs';render();return}
   if(UI.view==='rec'){const c=getClass(recAll()[UI.recId].classId);if(c&&!(termOf(c.termId)||{}).archived)recPaint(c.students.map(s=>rollKey(s.roll)))}
 }
@@ -2485,22 +2544,20 @@ function classView(){
   <div class="head"><p class="eyebrow"><a href="#" data-act="goClasses">My classes</a> › ${esc(t?t.name:'')}</p>
     <h1>${esc(c.section)}</h1><p class="lede">${c.subject?esc(c.subject):'No subject'} · ${c.students.length} students${past?' · past semester (view only)':''}</p></div>
   ${clsActs(c,past)}
-  <div class="toolbar">
-    ${past?'':`<button class="btn" data-act="pickClassCsv">${ICON.up} Upload student list</button>
+  ${NATIVE?(past?'':'<div class="mgmt in"><button class="btn" data-act="addStudent">+ Add student</button></div>'):`<div class="mgmt in">${past?'':`<button class="btn" data-act="pickClassCsv">Upload student list</button>
     <button class="btn" data-act="addStudent">+ Add student</button>
     <button class="btn" data-act="editClass">Edit name / subject</button>`}
-    ${NATIVE?'':`<button class="btn" data-act="openReport" data-id="${c.id}">Score report</button>`}
-    <button class="btn danger" data-act="delClass">Delete class</button>
-  </div>
+    <button class="btn" data-act="openReport" data-id="${c.id}">Score report</button>
+    <button class="btn danger" data-act="delClass">Delete class</button></div>`}
   <h2 class="grp-h">Exams <span class="dim" style="font-weight:400;font-size:.9rem">${ex.length}</span></h2>
-  ${ex.length?`<div class="tbl-wrap" style="margin-bottom:18px"><table><thead><tr><th>Exam</th><th>Date</th><th class="num">Scanned</th><th class="num">Average</th><th></th></tr></thead><tbody>
+  ${ex.length&&SMALL()?examListView(c,ex):ex.length?`<div class="tbl-wrap" style="margin-bottom:18px"><table><thead><tr><th>Exam</th><th>Date</th><th class="num">Scanned</th><th class="num">Average</th><th></th></tr></thead><tbody>
     ${ex.map(x=>`<tr><td><b>${esc(x.data.exam.name||'Untitled exam')}</b>${x.id===S.id?' <span class="pill acc">open</span>':''}</td><td>${esc(x.data.exam.date||'')}</td><td class="num">${x.summary.n} / ${c.students.length}</td><td class="num">${x.summary.n?fmt(x.summary.avg)+' / '+fmt(x.summary.max):'—'}</td>
     <td style="text-align:right;white-space:nowrap"><button class="btn small" data-act="openExam" data-id="${x.id}">Open</button> <button class="btn small" data-act="copyExam" data-id="${x.id}">Copy</button> <button class="btn small danger" data-act="delExam" data-id="${x.id}">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="dim">No exams yet for this class.</p>'}
   ${(()=>{const bk=brokenInClass(c);return bk.length?`<div class="alert bad" style="margin-top:14px"><b>${bk.length} name${bk.length>1?'s':''} lost a letter when the list was imported.</b><br>Almost always Ñ. Tap <b>Fix name</b> below, or upload the list again as an Excel (.xlsx) file.<div style="margin-top:8px"><button class="btn small" data-act="fixName" data-i="${bk[0].i}">Fix ${bk.length>1?'the names':'the name'}</button></div></div>`:''})()}
   <h2 class="grp-h">Students <span class="dim" style="font-weight:400;font-size:.9rem">${c.students.length}</span></h2>
   ${c.students.length?`<div class="tbl-wrap" style="max-height:460px"><table><thead><tr><th class="num">#</th><th>ID number</th><th>Student name</th><th></th></tr></thead><tbody>
     ${c.students.map((s,i)=>({s,i})).sort((a,b)=>byStudentName(a.s,b.s)).map(({s,i},n)=>`<tr><td class="num dim">${n+1}</td><td class="mono">${esc(s.roll)}${dup[rollKey(s.roll)]>1?' <span class="pill bad">duplicate</span>':''}</td><td>${esc(s.name)}${hasBadCh(s.name)?' <span class="pill bad">name broken</span>':''}</td><td style="text-align:right">${hasBadCh(s.name)?`<button class="btn small danger" data-act="fixName" data-i="${i}">Fix name</button> `:''}${past?'':`<button class="btn small" data-act="editStudent" data-i="${i}">Edit</button> <button class="btn small danger" data-act="delStudent" data-i="${i}">Remove</button>`}</td></tr>`).join('')}</tbody></table></div>`
-  :'<div class="card dim">No students yet. Upload a list with STUDENT NAME and ID NUMBER, or add students one by one.</div>'}
+  :'<div class="card dim">No students yet. '+(NATIVE?'Upload the list on the computer and sync, or add students one by one.':'Upload a list with STUDENT NAME and ID NUMBER, or add students one by one.')+'</div>'}
   <div class="actions"><button class="btn" data-act="goClasses">${ICON.back} My classes</button><button class="btn" data-act="backToExam">Back to current exam</button></div>
   </section>`;
 }
@@ -2665,7 +2722,7 @@ function formModal(title,body,okLabel,okAct,danger){
   const f=$('#modal input,#modal select');if(f)f.focus();
 }
 const sectionDatalist=()=>`<datalist id="knownSections">${KNOWN_SECTIONS.map(s=>`<option value="${esc(s)}">`).join('')}</datalist>`;
-function readSubject(selId){const sel=$('#'+selId);if(!sel)return '';if(sel.value==='__new'){const v=($('#'+selId+'New').value||'').trim().toUpperCase();if(v){const t=curTerm();if(!t.subjects.includes(v))t.subjects.push(v)}return v}return sel.value}
+function readSubject(selId){const sel=$('#'+selId);if(!sel)return '';if(sel.value==='__new'){const v=($('#'+selId+'New').value||'').trim().toUpperCase();if(v){addSubj(curTerm(),v)}return v}return sel.value}
 function startNewExam(classId){
   persist();S=newExamState(classId);syncClass();UI.view='exam';UI.keyErr=UI.listErr=UI.listWarn=null;
   render();window.scrollTo({top:0});toast(classId?`New exam for ${getClass(classId).section}`:'New exam started');
@@ -2675,7 +2732,7 @@ Object.assign(ACT,{
   viewCurTerm:()=>{UI.termView=LIB.curTerm;render()},
   backToExam:()=>{UI.view='exam';render();window.scrollTo({top:0})},
   openClass:b=>{persist();UI.classId=b.dataset.id;UI.attJust=null;UI.view='class';render();window.scrollTo({top:0})},
-  openExam:b=>openExam(b.dataset.id),
+  openExam:b=>{openExam(b.dataset.id);if(NATIVE&&S.step===5&&!isPastExam()&&canOpen(4)){S.step=4;render()}},   // the phone is the scanner
   keyFromBank:()=>{
     if(hasResults()){toast('This exam already has scanned sheets, so its questions can no longer be changed.','bad');return}
     const n=LIB.banks?Object.keys(LIB.banks).length:0;
@@ -2776,11 +2833,12 @@ Object.assign(ACT,{
       d.exam=Object.assign({},d.exam||{},{name:name,date:date,section:c.section,subject:c.subject});
       d.step=(d.sheetReady&&keyDoneIn(d)&&d.students.length)?4:(d.sheetReady?1:0);
       LIB.exams[nid]={id:nid,data:d,updatedAt:Date.now(),summary:{n:0,avg:0,max:((d.cfg&&d.cfg.q)||0)*((d.cfg&&d.cfg.mc)||0)}};
-      made.push(c.section);
+      made.push({sec:c.section,id:nid,ready:d.step===4});
     });
     UI.copyExam=null;libSave();closeModal();render();
     if(!made.length){toast('Nothing was copied.','bad');return}
-    toast(made.length===1?`Copied to ${made[0]}.`:`Copied to ${made.length} classes: ${made.join(', ')}.`);
+    if(NATIVE){copiedModal(made);return}
+    toast(made.length===1?`Copied to ${made[0].sec}.`:`Copied to ${made.length} classes: ${made.map(m=>m.sec).join(', ')}.`);
   },
   delExam:b=>{const id=b.dataset.id,x=LIB.exams[id];confirmBox('Delete this exam?',`“${esc(x.data.exam.name||'Untitled exam')}” and its ${x.summary.n} saved score${x.summary.n===1?'':'s'} and pictures will be deleted from this device.`,[{label:'Delete exam',cls:'danger',fn:()=>{
     delete LIB.exams[id];PicDB.delPrefix(id+'|').catch(()=>{});libSave();if(id===S.id){S=newExamState(null)}render();toast('Exam deleted')}}])},
@@ -2810,8 +2868,7 @@ Object.assign(ACT,{
     if(copyCls)classesOf(old.id).forEach(c=>LIB.classes.push({id:uid('c'),termId:nt.id,subject:c.subject,section:c.section,students:c.students.map(s=>({...s})),updatedAt:Date.now()}));
     libSave();S=newExamState(null);UI.termView=nt.id;closeModal();render();toast(`${name} started`);
   },
-  addSubject:()=>formModal('Add a subject','<div class="field"><label for="asName">Subject name</label><input class="txt" id="asName" placeholder="e.g. WEB DEVELOPMENT"></div>','Add subject','doAddSubject'),
-  doAddSubject:()=>{const v=($('#asName').value||'').trim().toUpperCase();if(!v)return;const t=curTerm();if(!t.subjects.includes(v))t.subjects.push(v);libSave();closeModal();render();toast('Subject added')},
+  doAddSubject:()=>{const v=($('#asName').value||'').trim().toUpperCase();if(!v)return;const t=curTerm();addSubj(t,v);libSave();render();subjectsPanel();toast('Subject added')},
   newClass:()=>{UI.editClassId=null;formModal('New class',classFormBody('',''),'Create class','doSaveClass')},
   editClass:()=>{const c=getClass(UI.classId);UI.editClassId=c.id;formModal('Edit class',classFormBody(c.subject,c.section),'Save','doSaveClass')},
   doSaveClass:()=>{
@@ -2835,7 +2892,7 @@ Object.assign(ACT,{
     if(UI.editStudent>=0){moveMarks(c.id,rollKey(c.students[UI.editStudent].roll),rollKey(roll));c.students[UI.editStudent]={name,roll}}else c.students.push({name,roll});
     c.updatedAt=Date.now();libSave();if(S.classId===c.id)syncClass();closeModal();render();toast('Student saved');
   },
-  delStudent:b=>{const c=getClass(UI.classId),i=+b.dataset.i,s=c.students[i];confirmBox('Remove student?',`${esc(s.name)} (${esc(s.roll)}) will be removed from ${esc(c.section)}. Saved scores stay in past exams.`,[{label:'Remove',cls:'danger',fn:()=>{c.students.splice(i,1);libSave();if(S.classId===c.id)syncClass();render()}}])},
+  delStudent:b=>{const c=getClass(UI.classId),i=+b.dataset.i,s=c.students[i];confirmBox('Remove student?',`${esc(s.name)} (${esc(s.roll)}) will be removed from ${esc(c.section)}. Saved scores stay in past exams.`,[{label:'Remove',cls:'danger',fn:()=>{c.students.splice(i,1);c.updatedAt=Date.now();libSave();if(S.classId===c.id)syncClass();render()}}])},
   pickClasses:()=>$('#fileClasses').click(),
   pickClassCsv:()=>$('#fileClass').click(),
   dlClassesEx:()=>saveFile('example class lists all sections.csv','STUDENT NAME,ID NUMBER,CLASS SECTION,SUBJECT\r\n"ALFONSO, MCNIEL T.",801,DA 3D,INFORMATION MANAGEMENT\r\n"AYNERA, CEDRIC A.",802,DA 3D,INFORMATION MANAGEMENT\r\n"DELA CRUZ, MARIA",301,BSP 3A,LIVING IN THE IT ERA\r\n"SANTOS, JUAN",301,BSP 3B,LIVING IN THE IT ERA\r\n','text/csv'),
@@ -2844,7 +2901,7 @@ Object.assign(ACT,{
     const t=curTerm(),fallback=$('#impSub')?readSubject('impSub'):'';let made=0,updated=0;
     UI.importData.list.forEach(g=>{if(g.dupes.length)return;
       const subject=g.subject||(g.existing&&g.existing.subject)||fallback;
-      if(subject&&!t.subjects.includes(subject))t.subjects.push(subject);
+      addSubj(t,subject);
       if(g.existing){mergeStudents(g.existing,g.students,UI.importMode);if(!g.existing.subject)g.existing.subject=subject;g.existing.updatedAt=Date.now();updated++}
       else{LIB.classes.push({id:uid('c'),termId:t.id,subject,section:g.section,students:g.students.map(s=>({name:s.name,roll:s.roll})),updatedAt:Date.now()});made++}});
     libSave();if(S.classId)syncClass();closeModal();UI.view='classes';UI.termView=t.id;render();
@@ -3089,16 +3146,19 @@ function mergeLib(remote){
   const L=LIB,tomb=Object.assign({},L.tomb||{});
   Object.entries(remote.tomb||{}).forEach(([k,v])=>{if(!(tomb[k]>=v))tomb[k]=v});
   const alive=(k,t)=>!(tomb[k]&&tomb[k]>=(t||0));
-  let changed=false;
+  let changed=false;const cur0=L.curTerm,terms0=JSON.stringify(L.terms);
   // same semester name created separately on two devices → treat as one (use the id from Drive)
   (remote.terms||[]).forEach(rt=>{if(L.terms.some(t=>t.id===rt.id))return;const lt=L.terms.find(t=>normKey(t.name)===normKey(rt.name));if(!lt)return;
     const from=lt.id,to=rt.id;L.classes.forEach(c=>{if(c.termId===from)c.termId=to});Object.values(L.exams).forEach(x=>{if(x.data.termId===from)x.data.termId=to});
     if(S.termId===from)S.termId=to;if(L.curTerm===from)L.curTerm=to;if(UI.termView===from)UI.termView=to;
-    lt.id=to;lt.subjects=[...new Set([...lt.subjects,...rt.subjects])];lt.archived=lt.archived||rt.archived;changed=true});
+    lt.id=to;lt.subjects=[...new Set([...lt.subjects,...rt.subjects])];lt.archived=lt.archived||rt.archived;subjMerge(lt,rt);changed=true});
   // terms
   (remote.terms||[]).forEach(rt=>{if(!alive('t:'+rt.id,0))return;const lt=L.terms.find(t=>t.id===rt.id);
-    if(!lt){L.terms.push(rt);changed=true}else{const subs=[...new Set([...lt.subjects,...rt.subjects])];if(subs.length!==lt.subjects.length||(rt.archived&&!lt.archived)){lt.subjects=subs;lt.archived=lt.archived||rt.archived;changed=true}if(rt.name!==lt.name&&(remote.savedAt||0)>(L.savedAt||0)){lt.name=rt.name;changed=true}}});
+    if(!lt){L.terms.push(rt);changed=true}else{subjMerge(lt,rt);const subs=[...new Set([...lt.subjects,...rt.subjects])];if(subs.length!==lt.subjects.length||(rt.archived&&!lt.archived)){lt.subjects=subs;lt.archived=lt.archived||rt.archived;changed=true}if(rt.name!==lt.name&&(remote.savedAt||0)>(L.savedAt||0)){lt.name=rt.name;changed=true}}});
   if((remote.savedAt||0)>(L.savedAt||0)&&remote.curTerm&&L.terms.find(t=>t.id===remote.curTerm)&&!termOf(remote.curTerm).archived)L.curTerm=remote.curTerm;
+  // v36: a new semester was started on the other device. Never stay on the old one, whichever device was used last.
+  if(!termOf(L.curTerm)||termOf(L.curTerm).archived){const r=L.terms.find(t=>t.id===remote.curTerm&&!t.archived)||[...L.terms].reverse().find(t=>!t.archived);if(r)L.curTerm=r.id}
+  if(L.curTerm!==cur0&&(!UI.termView||UI.termView===cur0))UI.termView=L.curTerm;
   // classes
   (remote.classes||[]).forEach(rc=>{const i=L.classes.findIndex(c=>c.id===rc.id);
     if(i<0){if(alive('c:'+rc.id,rc.updatedAt)){L.classes.push(rc);changed=true}}
@@ -3124,6 +3184,7 @@ function mergeLib(remote){
   const rr=remote.rec||{};L.rec=L.rec||{};
   Object.values(rr).forEach(r=>{const l=L.rec[r.id];if(!l){if(alive('r:'+r.id,r.updatedAt)){L.rec[r.id]=r;changed=true}}else if(recMerge(l,r))changed=true});
   Object.keys(L.rec).forEach(id=>{if(!alive('r:'+id,L.rec[id].updatedAt)){delete L.rec[id];changed=true}});
+  L.terms.forEach(subjTidy);if(L.curTerm!==cur0||JSON.stringify(L.terms)!==terms0)changed=true;
   L.tomb=tomb;L.known=knownIds();
   return changed;
 }
@@ -3217,10 +3278,10 @@ function ago(t){if(!t)return 'never';const s=Math.round((Date.now()-t)/1000);if(
 function paintSyncChip(){
   const el=$('#syncChip');if(!el)return;
   const s=Sync.status||(Sync.cfg.email?((tokenOk()||NATIVE)?'ok':'signin'):'setup');
-  const map={setup:['Set up Drive sync','idle'],signin:['Tap to sync','warn'],syncing:[Sync.statusText||'Syncing…','busy'],ok:['Synced '+ago(Sync.cfg.lastSync),'ok'],error:['Sync problem','bad'],offline:['Offline · will sync later','warn']};
-  const [label,kind]=map[s]||map.setup;
-  el.className='sync-chip '+kind;el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>${esc(label)}</span>`;
-  el.hidden=false;
+  /* one short word in every state, so the button never changes size; the full text is in its label */
+  const map={setup:['Set up sync','idle','Set up Google Drive sync'],signin:['Sign in','warn','Tap to sign in and sync'],syncing:['Syncing','busy',Sync.statusText||'Syncing'],ok:['✓ Synced','ok','Synced '+ago(Sync.cfg.lastSync)],error:['Sync error','bad','Sync problem. Tap for details'],offline:['Offline','warn','Offline. Will sync later']};
+  const [label,kind,full]=map[s]||map.setup;
+  el.className=kind;el.textContent=label;el.title=full;el.setAttribute('aria-label',full);
 }
 setInterval(paintSyncChip,30000);
 
@@ -4539,6 +4600,7 @@ if(NATIVE){const qb=document.getElementById("btnBanks");if(qb)qb.hidden=true}
 
 if(S.key.length!==S.cfg.q)fitKey();
 if(NATIVE){['fileKey','fileList','fileClasses','fileClass'].forEach(id=>$('#'+id).removeAttribute('accept'));document.documentElement.classList.add('native')}
+UI.view='classes';   // v36: always start on My classes; the last exam stays saved
 render();
 </script>
 </body>
